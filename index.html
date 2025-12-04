@@ -3,10 +3,20 @@
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKJGE9M7Z1"></script>
     <script>
+      // 1. Configuration Google
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+
       gtag('config', 'G-YKJGE9M7Z1');
+
+      // 2. LA FONCTION QUI MANQUAIT (C'est elle qui répare l'erreur)
+      function track(eventName) {
+          // On envoie l'info à Google
+          gtag('event', eventName);
+          // On affiche un message dans la console pour vérifier
+          console.log('Evénement envoyé à Google : ' + eventName);
+      }
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
