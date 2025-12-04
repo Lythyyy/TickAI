@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TickAI - The AI-powered IT ticket assistant that reduces workload by 50%. Automate classification, routing, and answers." />
+    <title>TickAI – Intelligent IT Support Automation</title>
+
+    <style>
+        /* 
+         * MODERN CSS RESET & VARIABLES
+         */
+        :root {
+            /* Brand Colors */
+            --primary: #9820a3;
+            --primary-hover: #7d1a86;
+            --primary-light: #f3e6f5;
+            --accent: #f24592;
+            --accent-hover: #d6337d;
+            
+            /* Neutral Colors */
+            --bg-body: #f8f9fc;
+            --bg-surface: #ffffff;
+            --text-main: #1a1a2e;
+            --text-secondary: #5a5a6e;
+            --text-tertiary: #888899;
+            --border-light: #e2e2ea;
+            
+            /* Shadows & Effects */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            
+            /* Spacing */
+            --container-width: 1200px;
+            --header-height: 70px;
+            --section-spacing: 5rem;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 
+         * UTILITIES & LAYOUT
+         */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .flex-between { display: flex; align-items: center; justify-content: space-between; }
+        .flex-col { display: flex; flex-direction: column; }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--text-main);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 1rem; letter-spacing: -0.01em; }
+        h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 1.05rem; }
+        
+        .text-center { text-align: center; }
+        .text-accent { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.875rem; display: block; margin-bottom: 0.5rem; }
+        .text-small { font-size: 0.875rem; color: var(--text-tertiary); }
+
+        /* 
+         * COMPONENTS
+         */
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(152, 32, 163, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(152, 32, 163, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
+
+        /* Cards */
+        .card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 
+         * HEADER
+         */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            height: var(--header-height);
+        }
+
+        .nav {
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .logo img { height: 32px; width: auto; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* 
+         * HERO SECTION
+         */
+        .hero {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .ticket-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            max-width: 450px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .badge {
+            background: #ffe4e4;
+            color: #d32f2f;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .ticket-body {
+            background: var(--bg-body);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .ai-response {
+            border-left: 3px solid var(--primary);
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .ai-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 
+         * FEATURES / PROBLEM
+         */
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -0.25rem;
+        }
+
+        .value-prop-card {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, #fcf5fd 100%);
+            border: 1px solid rgba(152, 32, 163, 0.1);
+        }
+
+        /* 
+         * HOW IT WORKS
+         */
+        .step-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .step-number {
+            background: var(--primary-light);
+            color: var(--primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* 
+         * PROOFS
+         */
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--accent);
+            margin-top: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* 
+         * FAQ
+         */
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* 
+         * CONTACT
+         */
+        .contact-form {
+            background: var(--bg-surface);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* 
+         * FOOTER
+         */
+        footer {
+            background: white;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-light);
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        /* 
+         * RESPONSIVE
+         */
+        @media (max-width: 900px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-actions { justify-content: center; }
+            .nav-links { display: none; } /* Simplified mobile nav for this prototype */
+            h1 { font-size: 2.5rem; }
+            .ticket-card { margin-top: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container nav flex-between">
+            <a href="#" class="logo">
+                <img src="tickai-logo.png" alt="TickAI Logo" />
+            </a>
+            <nav class="nav-links">
+                <a href="#problem">Problem</a>
+                <a href="#solution">Solution</a>
+                <a href="#proofs">Results</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn btn-primary btn-sm" onclick="track('cta_nav_demo_clicked'); location.href='demo.html';">
+                Live Demo
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="section hero-section">
+            <div class="container grid grid-2 hero">
+                <div class="hero-content">
+                    <span class="text-accent">AI-Powered IT Operations</span>
+                    <h1>Cut IT Ticket Resolution Time by 50%</h1>
+                    <p>
+                        TickAI autonomously classifies, routes, and resolves support tickets. 
+                        Empower your IT team to focus on strategic initiatives, not repetitive tasks.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="track('cta_hero_demo_clicked'); location.href='demo.html';">
+                            Try Interactive Demo
+                        </button>
+                        <button class="btn btn-secondary" onclick="track('cta_hero_contact_clicked'); document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+                            Book a Call
+                        </button>
+                    </div>
+                    <p class="text-small">
+                        *Student Prototype Concept – No real data stored.
+                    </p>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="ticket-card">
+                        <div class="ticket-header">
+                            <strong>New Incident #2942</strong>
+                            <span class="badge">High Priority</span>
+                        </div>
+                        <div class="ticket-body">
+                            "The VPN connection keeps dropping every 5 minutes. I can't access the production server."
+                        </div>
+                        <div class="ai-response">
+                            <div class="ai-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6a1 1 0 0 0-1 1v5.59l3.71 3.7a1 1 0 0 0 1.41-1.41L13 11.41V7a1 1 0 0 0-1-1z"/></svg>
+                                TickAI Analysis
+                            </div>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Category:</strong> Network / VPN</p>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Action:</strong> Routed to Network Ops Team</p>
+                            <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>Auto-Reply:</strong> Sent troubleshooting guide #42.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM & SOLUTION -->
+        <section id="problem" class="section">
+            <div class="container grid grid-2">
+                <div class="card">
+                    <h2>The IT Support Bottleneck</h2>
+                    <p>Modern IT teams are overwhelmed by volume, not complexity.</p>
+                    <ul class="feature-list">
+                        <li><strong>Misrouted Tickets:</strong> 30% of tickets go to the wrong team initially.</li>
+                        <li><strong>Manual Triage:</strong> Hours wasted just reading and tagging requests.</li>
+                        <li><strong>Repetitive Queries:</strong> "Password reset" and "Wifi issues" clog the queue.</li>
+                        <li><strong>Slow Response:</strong> Delays lead to frustrated employees and downtime.</li>
+                    </ul>
+                </div>
+                <div class="card value-prop-card" id="solution">
+                    <h2>The TickAI Advantage</h2>
+                    <p><strong>Intelligent automation that scales with your company.</strong></p>
+                    <ul class="feature-list">
+                        <li><strong>Instant Classification:</strong> AI understands context and intent immediately.</li>
+                        <li><strong>Smart Routing:</strong> Incidents land with the right expert, every time.</li>
+                        <li><strong>Auto-Resolution:</strong> Tier-0 support for common issues without human intervention.</li>
+                        <li><strong>Continuous Learning:</strong> The model improves with every ticket resolved.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section" style="background-color: white;">
+            <div class="container">
+                <div class="text-center" style="max-width: 700px; margin: 0 auto 3rem;">
+                    <h2>Seamless Integration Workflow</h2>
+                    <p>TickAI sits between your users and your ITSM tool, acting as an intelligent first line of defense.</p>
+                </div>
+                
+                <div class="grid grid-3">
+                    <div class="card step-card">
+                        <div class="step-number">1</div>
+                        <h3>Capture</h3>
+                        <p>Users submit tickets via email, Slack, or portal. TickAI ingests and standardizes the data instantly.</p>
+                    </div>
+                    <div class="card step-card">
+                        <div class="step-number">2</div>
+                        <h3>Analyze</h3>
+                        <p>Our AI engine compares the request against your knowledge base and historical data to determine intent.</p>
+                    </div>
+                    <div class="card step-card">
+                        <div class="step-number">3</div>
+                        <h3>Resolve</h3>
+                        <p>Simple issues are answered automatically. Complex ones are routed to the specific team with context.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROOFS -->
+        <section id="proofs" class="section">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2>Proven Impact</h2>
+                    <p>Projected results based on pilot deployments.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="stat-card">
+                        <div class="stat-value">-40%</div>
+                        <p>Reduction in Mean Time To Resolution (MTTR)</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">80%</div>
+                        <p>Of Tier-1 tickets automated within month one</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">7 Days</div>
+                        <p>To deploy and start seeing value in your environment</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-top: 2rem;">
+                    <div class="testimonial">
+                        <p class="testimonial-text">"If we could route tickets automatically and get instant answers for basic issues, my team would finally have time to focus on strategic projects."</p>
+                        <div class="testimonial-author">– IT Manager, Enterprise Logistics (User Interview)</div>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text">"What I want is simple: less waiting time, clear communication, and fewer back-and-forth emails just to know who is in charge."</p>
+                        <div class="testimonial-author">– Senior Developer, FinTech (User Interview)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" style="background-color: white;">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 3rem;">Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <span class="faq-question">Is TickAI a fully functional product?</span>
+                        <p style="margin-bottom: 0;">This website represents a student prototype. While the interface demonstrates the intended workflow, there is no active backend or database connection.</p>
+                    </div>
+                    <div class="faq-item">
+                        <span class="faq-question">Does this replace human IT staff?</span>
+                        <p style="margin-bottom: 0;">Absolutely not. TickAI is designed to handle the repetitive "noise" so your skilled IT professionals can focus on complex, high-value infrastructure projects.</p>
+                    </div>
+                    <div class="faq-item">
+                        <span class="faq-question">How is success measured?</span>
+                        <p style="margin-bottom: 0;">Key metrics include: Percentage of auto-resolved tickets, reduction in routing errors, and user satisfaction scores (CSAT).</p>
+                    </div>
+                    <div class="faq-item">
+                        <span class="faq-question">Can I try it out?</span>
+                        <p style="margin-bottom: 0;">Yes! Click "Live Demo" to explore the interactive frontend interface and see how the classification engine would present information.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="container grid grid-2">
+                <div>
+                    <h2>Ready to Modernize Your IT Support?</h2>
+                    <p>Get in touch to discuss your specific challenges and see if TickAI is the right fit for your organization.</p>
+                    
+                    <div class="card" style="margin-top: 2rem; background: #fcfcfc;">
+                        <h3>Success Metrics (Project Context)</h3>
+                        <p class="text-small">For this academic project, we track:</p>
+                        <ul class="feature-list text-small">
+                            <li><strong>North Star:</strong> Demo requests & Form submissions.</li>
+                            <li><strong>Engagement:</strong> Click-through rate on "Try Interactive Demo".</li>
+                            <li><strong>Conversion:</strong> Visitor-to-Lead ratio.</li>
+                        </ul>
+                        <p class="text-small" style="margin-top: 1rem;">
+                            <em>In a real-world scenario, we would use Google Analytics 4 and custom event tracking to monitor these KPIs.</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); track('form_submitted'); alert('Thank you! In a real product, this would send your request to the TickAI team.');">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name</label>
+                            <input class="form-input" id="name" type="text" placeholder="John Doe" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="company">Company</label>
+                            <input class="form-input" id="company" type="text" placeholder="Acme Corp" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Work Email</label>
+                            <input class="form-input" id="email" type="email" placeholder="john@acme.com" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Primary IT Challenge</label>
+                            <textarea class="form-textarea" id="message" placeholder="Tell us about your current ticket volume and pain points..."></textarea>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%;" type="submit">
+                            Request Consultation
+                        </button>
+                        <p class="text-small text-center" style="margin-top: 1rem;">
+                            Demo form only. No data is stored.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TickAI. Student Prototype Project · ESTIAM Metz.</p>
+        </div>
+    </footer>
+
+    <!-- ANALYTICS TRACKING MOCKUP -->
+    <script>
+        function track(eventName) {
+            console.log(`[Analytics] Event tracked: ${eventName}`);
+            // In production: gtag('event', eventName, { ... });
+        }
+
+        // Track initial page view
+        track("page_view");
+    </script>
+</body>
+</html>

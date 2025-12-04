@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>TickAI – Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --primary: #9820a3;
+            --primary-light: #d9b8f0;
+            --sidebar-bg: #e8c8fb;
+            --panel-bg: #f0f0f0;
+            --white: #ffffff;
+            --text-main: #222;
+            --text-muted: #555;
+            --priority-1: #ff3b30;
+            --priority-2: #ffcc00;
+            --priority-3: #7ed321;
+            --priority-4: #4cd964;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #ddd;
+        }
+
+        .app-shell {
+            height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 210px;
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #c19be3;
+        }
+
+        .sidebar-top {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0.7rem;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            border: none;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 1.1rem;
+            cursor: default;
+        }
+
+        .sidebar-logo {
+            height: 24px;
+        }
+
+        .sidebar-nav {
+            padding: 0.8rem 0;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.6rem 0.9rem;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .nav-item span.icon {
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            background: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .sidebar-bottom {
+            padding: 0.8rem 0.9rem;
+            font-size: 0.85rem;
+        }
+
+        .disconnect-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* MAIN AREA */
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--panel-bg);
+        }
+
+        .topbar {
+            height: 52px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .topbar-logo {
+            height: 26px;
+        }
+
+        .topbar-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .user-btn {
+            border-radius: 18px;
+            border: none;
+            padding: 0.3rem 0.9rem;
+            background: #f2f2f2;
+            color: #333;
+            font-size: 0.9rem;
+            cursor: default;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 720px;
+            background: var(--white);
+            border-radius: 6px;
+            padding: 1.1rem 1.3rem 1.2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+        }
+
+        .field-row {
+            margin-bottom: 0.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.4rem 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            resize: vertical;
+            padding: 0.5rem;
+            border-radius: 2px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .priority-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.4rem;
+        }
+
+        .priority-label {
+            margin-right: 0.5rem;
+        }
+
+        .priority-option {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .priority-box {
+            width: 40px;
+            height: 28px;
+            border-radius: 2px;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.15rem;
+        }
+
+        .p1 { background: var(--priority-1); }
+        .p2 { background: var(--priority-2); }
+        .p3 { background: var(--priority-3); }
+        .p4 { background: var(--priority-4); }
+
+        .priority-option input {
+            margin-top: 0.1rem;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 1.1rem;
+        }
+
+        .generate-btn {
+            padding: 0.6rem 1.6rem;
+            border-radius: 3px;
+            border: none;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .generate-btn[disabled] {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .status-message {
+            margin-top: 0.7rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* views */
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .ticket-list {
+            list-style: none;
+            font-size: 0.93rem;
+        }
+
+        .ticket-item {
+            border-bottom: 1px solid #ddd;
+            padding: 0.6rem 0;
+        }
+
+        .ticket-item:last-child {
+            border-bottom: none;
+        }
+
+        .ticket-title {
+            font-weight: 600;
+        }
+
+        .ticket-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 800px) {
+            .sidebar { display: none; }
+            .app-shell { flex-direction: column; }
+            .content-wrapper { padding: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-btn" type="button">☰</button>
+            <img src="tickai-logo.png" alt="TickAI logo" class="sidebar-logo" />
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" type="button" data-view="new">
+                <span class="icon">＋</span>
+                <span>New ticket</span>
+            </button>
+            <button class="nav-item" type="button" data-view="requests">
+                <span class="icon">✎</span>
+                <span>My Requests</span>
+            </button>
+            <button class="nav-item" type="button" data-view="inbox">
+                <span class="icon">✉</span>
+                <span>Inbox</span>
+            </button>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="disconnect-btn" type="button">Disconnect</button>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <img src="tickai-logo.png" alt="TickAI logo" class="topbar-logo" />
+                <span class="topbar-title">New ticket</span>
+            </div>
+            <button class="user-btn" type="button">
+                <span>👤</span> <span>User</span>
+            </button>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="panel">
+
+                <!-- NEW TICKET -->
+                <section id="view-new" class="view active">
+                    <div class="field-row">
+                        <label for="title">Title:</label>
+                        <input id="title" type="text" value="Help" />
+                    </div>
+
+                    <div class="field-row">
+                        <label for="description">Description :</label>
+                        <textarea id="description">Coffee machine makes strange noises.</textarea>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="priority-label">Priority:</span>
+                        <div class="priority-row">
+                            <label class="priority-option">
+                                <div class="priority-box p1">1</div>
+                                <input type="radio" name="priority" value="1" checked />
+                            </label>
+                            <label class="priority-option">
+                                <div class="priority-box p2">2</div>
+                                <input type="radio" name="priority" value="2" />
+                            </label>
+                            <label class="priority-option">
+                                <div class="priority-box p3">3</div>
+                                <input type="radio" name="priority" value="3" />
+                            </label>
+                            <label class="priority-option">
+                                <div class="priority-box p4">4</div>
+                                <input type="radio" name="priority" value="4" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="generate-btn" id="generateBtn" type="button">Generate Ticket</button>
+                        <div class="status-message" id="statusMsg">
+                            This is a demo: the ticket will appear in “My Requests” and a reply in “Inbox”.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MY REQUESTS -->
+                <section id="view-requests" class="view">
+                    <h3>My Requests</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                        Example of submitted tickets. Use “Generate Ticket” in the New ticket tab to add one.
+                    </p>
+                    <ul class="ticket-list" id="ticketList">
+                        <li class="ticket-item">
+                            <div class="ticket-title">Password reset</div>
+                            <div class="ticket-meta">Priority 2 – Created earlier · Status: Resolved</div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- INBOX -->
+                <section id="view-inbox" class="view">
+                    <h3>Inbox</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                        Messages from IT / TickAI about your tickets.
+                        In this demo, every generated ticket also creates an automatic reply here.
+                    </p>
+                    <ul class="ticket-list" id="inboxList">
+                        <li class="ticket-item">
+                            <div class="ticket-title">Welcome to TickAI</div>
+                            <div class="ticket-meta">
+                                TickAI · Earlier<br/>
+                                <span style="font-size:0.8rem;">This inbox shows how answers and updates would look like in a real product.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------- TAB SWITCHING -------
+    var navItems = document.querySelectorAll('.nav-item');
+    var views = {
+        new: document.getElementById('view-new'),
+        requests: document.getElementById('view-requests'),
+        inbox: document.getElementById('view-inbox')
+    };
+    var topbarTitle = document.querySelector('.topbar-title');
+
+    function showView(name) {
+        for (var key in views) {
+            if (views.hasOwnProperty(key)) {
+                views[key].classList.remove('active');
+            }
+        }
+        if (views[name]) {
+            views[name].classList.add('active');
+        }
+    }
+
+    navItems.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            navItems.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            var viewName = btn.getAttribute('data-view');
+            showView(viewName);
+
+            if (viewName === 'new') topbarTitle.textContent = 'New ticket';
+            if (viewName === 'requests') topbarTitle.textContent = 'My Requests';
+            if (viewName === 'inbox') topbarTitle.textContent = 'Inbox';
+        });
+    });
+
+    // ------- GENERATE TICKET + LOADING + INBOX REPLY -------
+    var generateBtn = document.getElementById('generateBtn');
+    var statusMsg = document.getElementById('statusMsg');
+    var ticketList = document.getElementById('ticketList');
+    var inboxList = document.getElementById('inboxList');
+    var isLoading = false;
+
+    generateBtn.addEventListener('click', function () {
+        if (isLoading) return;
+        isLoading = true;
+
+        var titleInput = document.getElementById('title');
+        var descInput = document.getElementById('description');
+        var title = titleInput.value.trim() || 'Untitled ticket';
+        var desc = descInput.value.trim() || 'No description provided.';
+        var priorityRadio = document.querySelector('input[name="priority"]:checked');
+        var priority = priorityRadio ? priorityRadio.value : '1';
+
+        var originalText = generateBtn.textContent;
+        generateBtn.textContent = 'Sending...';
+        generateBtn.disabled = true;
+        statusMsg.textContent = 'TickAI is analysing your request...';
+
+        setTimeout(function () {
+            // Add ticket to My Requests
+            var li = document.createElement('li');
+            li.className = 'ticket-item';
+            li.innerHTML =
+                '<div class="ticket-title">' + title + '</div>' +
+                '<div class="ticket-meta">Priority ' + priority + ' – Just now · Status: Open<br/>' +
+                '<span style="font-size:0.8rem;">' + desc + '</span></div>';
+            ticketList.appendChild(li);
+
+            // Add automatic reply to Inbox
+            var reply = document.createElement('li');
+            reply.className = 'ticket-item';
+            reply.innerHTML =
+                '<div class="ticket-title">Automatic reply for: ' + title + '</div>' +
+                '<div class="ticket-meta">TickAI · Just now<br/>' +
+                '<span style="font-size:0.8rem;">Suggested solution: we detected an incident related to your request. ' +
+                'Please try basic checks (restart, reconnect, verify power/network). ' +
+                'If the problem persists, your IT team will take over from this automatic answer.</span></div>';
+            inboxList.appendChild(reply);
+
+            // Reset loading state
+            generateBtn.textContent = originalText;
+            generateBtn.disabled = false;
+            statusMsg.textContent = 'Ticket generated! Check “My Requests” and “Inbox” to see the result.';
+            isLoading = false;
+        }, 2500); // 2.5 seconds fake delay
+    });
+</script>
+
+</body>
+</html>
