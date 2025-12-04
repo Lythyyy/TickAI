@@ -710,19 +710,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 TickAI. Student Prototype Project · ESTIAM Metz.</p>
+            <p>&copy; 2025 TickAI · ESTIAM Metz.</p>
         </div>
     </footer>
 
     <!-- ANALYTICS TRACKING MOCKUP -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKJGE9M7Z1"></script>
     <script>
-        function track(eventName) {
-            console.log(`[Analytics] Event tracked: ${eventName}`);
-            // In production: gtag('event', eventName, { ... });
-        }
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-        // Track initial page view
-        track("page_view");
+      // Votre ID officiel
+      gtag('config', 'G-YKJGE9M7Z1');
+
+      // Fonction qui connecte vos boutons existants à Google Analytics
+      function track(eventName) {
+          gtag('event', eventName);
+          console.log(`[Analytics] Event sent to GA4: ${eventName}`);
+      }
     </script>
 </body>
 </html>
