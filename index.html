@@ -1,23 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKJGE9M7Z1"></script>
-    <script>
-      // 1. Configuration Google
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-YKJGE9M7Z1');
-
-      // 2. LA FONCTION QUI MANQUAIT (C'est elle qui répare l'erreur)
-      function track(eventName) {
-          // On envoie l'info à Google
-          gtag('event', eventName);
-          // On affiche un message dans la console pour vérifier
-          console.log('Evénement envoyé à Google : ' + eventName);
-      }
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="TickAI - The AI-powered IT ticket assistant that reduces workload by 50%. Automate classification, routing, and answers." />
@@ -481,13 +464,13 @@
     </style>
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5Q9D5X5Q"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
     <!-- NAVIGATION -->
     <header>
         <div class="container nav flex-between">
             <a href="#" class="logo">
                 <img src="tickai-logo.png" alt="TickAI Logo" />
+                <span>TickAI</span>
             </a>
             <nav class="nav-links">
                 <a href="#problem">Problem</a>
@@ -720,9 +703,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 TickAI · ESTIAM Metz.</p>
+            <p>&copy; 2025 TickAI. Student Prototype Project · ESTIAM Metz.</p>
         </div>
     </footer>
 
+    <!-- ANALYTICS TRACKING MOCKUP -->
+    <script>
+        function track(eventName) {
+            console.log(`[Analytics] Event tracked: ${eventName}`);
+            // In production: gtag('event', eventName, { ... });
+        }
+
+        // Track initial page view
+        track("page_view");
+    </script>
 </body>
 </html>
